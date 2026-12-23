@@ -34,6 +34,25 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Tambah Izin Mikrofon (Walkie-Talkie)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(p, "utf8");
+            const perms = [
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS"
+            ];
+            for (const perm of perms) {
+              if (!xml.includes(perm)) {
+                xml = xml.replace("<application", `<uses-permission android:name="${perm}" />\n    <application`);
+              }
+            }
+            fs.writeFileSync(p, xml);
+            console.log("Izin mikrofon berhasil ditambahkan ke AndroidManifest.xml!");
+          '
+
       - name: Pasang Ikon Kastil Chess Otomatis
         run: |
           if curl -fsSL "https://kastil-chess.pages.dev/icon-512.png" -o app-icon.png && [ -s app-icon.png ]; then
