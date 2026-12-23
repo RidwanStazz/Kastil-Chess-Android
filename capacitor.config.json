@@ -1,0 +1,16 @@
+{
+  "appId": "com.kastilchess.app",
+  "appName": "Kastil Chess",
+  "webDir": "www",
+  "server": {
+    "url": "https://kastil-chess.pages.dev",
+    "cleartext": false,
+    "allowNavigation": [
+      "kastil-chess.pages.dev",
+      "*.kastil-chess.pages.dev"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#0b101d"
+  }
+}
